@@ -15,12 +15,13 @@ licenses := Seq(
   "Apache License, ASL Version 2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0")
 )
 
-ThisBuild / crossScalaVersions := Seq("2.12.20", "2.13.16")
-ThisBuild / scalaVersion := crossScalaVersions.value.last
+val scala212 = "2.12.21"
+val scala213 = "2.13.18"
+val scala3 = "3.3.9"
 
 // sbt-github-actions needs configuration in `ThisBuild`
-ThisBuild / crossScalaVersions := Seq("2.12.20", "2.13.16")
-ThisBuild / scalaVersion := crossScalaVersions.value.tail.head
+ThisBuild / crossScalaVersions := Seq(scala212, scala213, scala3)
+ThisBuild / scalaVersion := scala213
 ThisBuild / githubWorkflowBuildPreamble ++= List(
   WorkflowStep.Sbt(List("scalafmtCheckAll"), name = Some("Check formatting"))
 )
@@ -69,7 +70,7 @@ lazy val root = (project in file("."))
     name := "sangria-pekko-streams",
     libraryDependencies ++= Seq(
       "org.sangria-graphql" %% "sangria-streaming-api" % "1.0.3",
-      "org.apache.pekko" %% "pekko-stream" % "1.1.4",
-      "org.scalatest" %% "scalatest" % "3.2.19" % Test
+      "org.apache.pekko" %% "pekko-stream" % "1.7.1",
+      "org.scalatest" %% "scalatest" % "3.2.20" % Test
     )
   )
