@@ -8,6 +8,15 @@ SBT Configuration:
 libraryDependencies += "org.sangria-graphql" %% "sangria-pekko-streams" % "<latest_version>"
 ```
 
+### Compatibility
+
+| sangria-pekko-streams | Pekko | Scala            | Java |
+|-----------------------|-------|------------------|------|
+| 0.2.x                 | 2.x   | 2.13, 3          | 17+  |
+| 0.1.x                 | 1.x   | 2.12, 2.13, 3    | 8+   |
+
+Pekko 1.x support is maintained on the `0.1.x` branch.
+
 ### Releases
 
 Details about the release process can be found [here](HOW-TO-RELEASE.md).

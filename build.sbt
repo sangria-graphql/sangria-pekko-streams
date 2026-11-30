@@ -2,25 +2,26 @@ name := "sangria-pekko-streams"
 organization := "org.sangria-graphql"
 
 description := "Sangria pekko-streams integration"
-homepage := Some(url("https://sangria-graphql.github.io/"))
-organizationHomepage := Some(url("https://github.com/sangria-graphql"))
+homepage := Some(uri("https://sangria-graphql.github.io/"))
+organizationHomepage := Some(uri("https://github.com/sangria-graphql"))
 startYear := Some(2025)
 
 developers :=
-  Developer("stkeky", "Stefan Ristanović", "", url("https://github.com/stkeky")) ::
-    Developer("yanns", "Yann Simon", "", url("https://github.com/yanns")) ::
+  Developer("stkeky", "Stefan Ristanović", "", uri("https://github.com/stkeky")) ::
+    Developer("yanns", "Yann Simon", "", uri("https://github.com/yanns")) ::
     Nil
 
 licenses := Seq(
-  "Apache License, ASL Version 2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0")
+  "Apache License, ASL Version 2.0" -> uri("https://www.apache.org/licenses/LICENSE-2.0")
 )
 
-ThisBuild / crossScalaVersions := Seq("2.12.20", "2.13.16")
-ThisBuild / scalaVersion := crossScalaVersions.value.last
+val scala213 = "2.13.18"
+val scala3 = "3.3.9"
 
 // sbt-github-actions needs configuration in `ThisBuild`
-ThisBuild / crossScalaVersions := Seq("2.12.20", "2.13.16")
-ThisBuild / scalaVersion := crossScalaVersions.value.tail.head
+ThisBuild / crossScalaVersions := Seq(scala213, scala3)
+ThisBuild / scalaVersion := scala213
+ThisBuild / githubWorkflowJavaVersions := Seq(JavaSpec.temurin("17"))
 ThisBuild / githubWorkflowBuildPreamble ++= List(
   WorkflowStep.Sbt(List("scalafmtCheckAll"), name = Some("Check formatting"))
 )
@@ -44,23 +45,23 @@ ThisBuild / githubWorkflowPublish := Seq(
 
 scmInfo := Some(
   ScmInfo(
-    browseUrl = url("https://github.com/sangria-graphql/sangria-pekko-streams"),
+    browseUrl = uri("https://github.com/sangria-graphql/sangria-pekko-streams"),
     connection = "scm:git:git@github.com:sangria-graphql/sangria-pekko-streams.git"
   ))
 
 lazy val projectInfo = Seq(
   organization := "org.sangria-graphql",
-  homepage := Some(url("https://sangria-graphql.github.io/")),
+  homepage := Some(uri("https://sangria-graphql.github.io/")),
   licenses := licenses.value,
   startYear := Some(2025),
-  organizationHomepage := Some(url("https://github.com/sangria-graphql")),
+  organizationHomepage := Some(uri("https://github.com/sangria-graphql")),
   developers :=
-    Developer("stkeky", "Stefan Ristanović", "", url("https://github.com/stkeky")) ::
-      Developer("yanns", "Yann Simon", "", url("https://github.com/yanns")) ::
+    Developer("stkeky", "Stefan Ristanović", "", uri("https://github.com/stkeky")) ::
+      Developer("yanns", "Yann Simon", "", uri("https://github.com/yanns")) ::
       Nil,
   scmInfo := Some(
     ScmInfo(
-      browseUrl = url("https://github.com/sangria-graphql/sangria"),
+      browseUrl = uri("https://github.com/sangria-graphql/sangria"),
       connection = "scm:git:git@github.com:sangria-graphql/sangria.git"
     ))
 )
@@ -69,7 +70,7 @@ lazy val root = (project in file("."))
     name := "sangria-pekko-streams",
     libraryDependencies ++= Seq(
       "org.sangria-graphql" %% "sangria-streaming-api" % "1.0.3",
-      "org.apache.pekko" %% "pekko-stream" % "1.1.4",
-      "org.scalatest" %% "scalatest" % "3.2.19" % Test
+      "org.apache.pekko" %% "pekko-stream" % "2.0.0",
+      "org.scalatest" %% "scalatest" % "3.2.20" % Test
     )
   )
